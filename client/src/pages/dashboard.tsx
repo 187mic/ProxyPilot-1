@@ -82,7 +82,7 @@ export default function Dashboard() {
   });
 
   const availableCountries = Array.from(
-    new Set(proxies.map(p => p.country).filter((c): c is string => !!c))
+    new Set((proxies || []).map(p => p.country).filter((c): c is string => !!c))
   ).sort();
 
   const filteredProxies = proxies.filter((proxy) => {
